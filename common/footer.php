@@ -147,7 +147,7 @@
 							<a href="https://www.gvsu.edu/disclosures">Disclosures</a>
 						</li>
 						<li>
-							<span class="hide-sm hide-md">Copyright </span>© <span id="current_year">2025</span> GVSU
+							<span class="hide-sm hide-md">Copyright </span>© <span id="current_year">2026</span> GVSU
 						</li>
 					</ul>
 				</div>
