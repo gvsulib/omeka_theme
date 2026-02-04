@@ -139,10 +139,7 @@
 						<li>
 							<a href="https://www.gvsu.edu/privacystatement.htm">Privacy Policy</a>
 						</li>
-						<li>
-							<a href="https://www.gvsu.edu/financialaid/heerf">HEERF Funding</a>
-						</li>
-
+						
 						<li>
 							<a href="https://www.gvsu.edu/disclosures">Disclosures</a>
 						</li>
