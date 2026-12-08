@@ -20,12 +20,7 @@
 		$is_video = True;
 	}
 	
-	if ($collection == "Young Lords in Lincoln Park Collection") {
-		$is_younglords = True;
-	}
-	if ($is_younglords and $is_video) {
-		echo "<div class='alert alert-info'><a href='https://gvsu.co1.qualtrics.com/jfe/form/SV_eQbNl5334xJd8PA'>Please complete this brief survey to help GVSU Libraries improve our digital collections!</a></div>";
-	}
+	
         ?>
      
                 <div class="row-gutter">
