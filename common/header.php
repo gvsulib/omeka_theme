@@ -218,11 +218,6 @@
                     </a>
                   </li>
                 
-                  <li>
-                    <a href="https://www.gvsu.edu/library/specialcollections/student-jobs-94.htm" target="_self" id="cms-navigation-label-3-3" aria-labelledby="cms-navigation-label-3 cms-navigation-label-3-3">
-                      Student Jobs
-                    </a>
-                  </li>
                 
                   <li>
                     <a href="https://www.gvsu.edu/library/specialcollections/donations-115.htm" target="_self" id="cms-navigation-label-3-4" aria-labelledby="cms-navigation-label-3 cms-navigation-label-3-4">
