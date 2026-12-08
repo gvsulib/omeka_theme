@@ -3,15 +3,23 @@ $collectionTitle = strip_formatting(metadata('collection', array('Dublin Core', 
 ?>
 
 <?php echo head(array('title'=> $collectionTitle, 'bodyclass' => 'collections show')); ?>
+<div class="wrapper">
+    <div class="content">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="h3"><?php echo $collectionTitle; ?></h1>
+            </div>
+        </div>
+    </div>
+</div>
 
-<h1><?php echo $collectionTitle; ?></h1>
-
-        <div class="clear"></div>
-<div class="row row-gutter" style="margin-top: 1em;">
+ <div class="wrapper">
+    <div class="content" style="padding-bottom: 0;">
+<div class="row-gutter">
 	<?php if (metadata('collection', 'total_items') > 0): ?>
         <?php foreach (loop('items') as $item): ?>
         <?php $itemTitle = strip_formatting(metadata('item', array('Dublin Core', 'Title'))); ?>
-        <div class="item hentry col-4 col-sm-12">
+        <div class="item hentry col-3 col-md-4 col-sm-6">
 
             <?php if (metadata('item', 'has thumbnail')): ?>
             <div class="item-img">
@@ -37,16 +45,19 @@ $collectionTitle = strip_formatting(metadata('collection', array('Dublin Core', 
         <p><?php echo __("There are currently no items within this collection."); ?></p>
     <?php endif; ?>
 </div>
-
+</div></div>
 </div><!-- end collection-items -->
 <div class="clear"></div>
-
-    <div class="row"><div class="col-12"><hr />
-<span class="btn btn-default"><?php echo link_to_items_browse(__('Browse All Items in %s', $collectionTitle), array('collection' => metadata('collection', 'id'))); ?></span>
+<div class="wrapper">
+    <div class="content">
+    <div class="row">
+        <div class="col-12"><hr />
+<span class="btn btn-primary"><?php echo link_to_items_browse(__('Browse All Items in %s', $collectionTitle), array('collection' => metadata('collection', 'id'))); ?></span>
 
 <?php echo all_element_texts('collection'); ?>
 </div>
-
+</div>
+</div>
 
 <?php fire_plugin_hook('public_collections_show', array('view' => $this, 'collection' => $collection)); ?>
 

@@ -2,23 +2,45 @@
 $pageTitle = __('Browse Collections');
 echo head(array('title'=>$pageTitle,'bodyclass' => 'collections browse'));
 ?>
-
-<h2><?php echo $pageTitle; ?> <?php echo __('(%s total)', $total_results); ?></h2>
-
-<?php echo pagination_links(); ?>
-
-<?php
-$sortLinks[__('Title')] = 'Dublin Core,Title';
-$sortLinks[__('Date Added')] = 'added';
-?>
-<div id="sort-links">
-    <span class="sort-label"><?php echo __('Sort by: '); ?></span><?php echo browse_sort_links($sortLinks); ?>
+<div class="wrapper" style="clear: both;">
+     <div class="content">
+<div class="row">
+   <div class="col-12">
+        <h1 class="h2">Browse All <?php echo __('%s', $total_results); ?> Collections</h1>
+    </div>
 </div>
+</div>
+</div>
+
+<div id="filter_bar" class="wrapper-full-width wrapper-background wrapper-light">
+    <?php
+$sortLinks[__('Title')] = 'Dublin Core,Title';
+$sortLinks[__('Most Recent')] = 'added';
+?>
+   <div style="background-color: #F7F7F7;">
+    <div class="content" style="padding: 0 3em 0 3em;">
+        <div class="row">    
+            <div class="col-4" id="sort-links">
+                <span class="sort-label"><?php echo __('Sort by: '); ?></span><?php echo browse_sort_links($sortLinks); ?>
+             </div>
+             <div class="col-4 col-md-2"></div>
+            <div class="col-4 col-md-6">
+             <?php echo pagination_links(); ?>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+
  <div class="cms-clear clear"></div>
- <div class="row row-gutter">
+ <div class="wrapper">
+    <div class="content">
+ <div class="row-gutter">
 <?php foreach (loop('collections') as $collection): ?>
 
-<div class="collection record col-4 col-sm-12">
+<div class="collection record col-3 col-md-4 col-sm-6">
 	<!--formulate text for the alt attributes.  all images that are functonal (I.E. links) must have one for screen readers-->
    <?php if (metadata('collection', array('Dublin Core', 'Title'))) { 
 	$altText = 'Browse the ' . metadata('collection', array('Dublin Core', 'Title')) . ' collection';
@@ -51,7 +73,6 @@ $sortLinks[__('Date Added')] = 'added';
     </div>
     <?php endif; ?>
 
-    <p class="view-items-link"><?php echo link_to_items_browse(__('View the items in %s', metadata('collection', array('Dublin Core', 'Title'))), array('collection' => metadata('collection', 'id'))); ?></p>
 
     <?php fire_plugin_hook('public_collections_browse_each', array('view' => $this, 'collection' => $collection)); ?>
 
@@ -61,9 +82,17 @@ $sortLinks[__('Date Added')] = 'added';
 
 <?php endforeach; ?>
 </div>
-
+</div>
+</div>
+<div class="wrapper">
+    <div class="content">
+<div class="row-gutter">
+<div class="col-12" style="text-align: right;">
 <?php echo pagination_links(); ?>
-
+</div>
+</div>
+</div>
+</div>
 <?php fire_plugin_hook('public_collections_browse', array('collections'=>$collections, 'view' => $this)); ?>
 
 <?php echo foot(); ?>
